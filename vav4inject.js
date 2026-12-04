@@ -4597,18 +4597,18 @@ Bus.on("receivePacket", function (w) {
 			return;
 		}
 		if (name === "CPacketMessage") {
-			if (player && h.text && !h.text.startsWith(player.name) && enabledModules["ChatDisabler"] && chatDelay < Date.now()) {
-			chatDelay = Date.now() + 1000;
-			setTimeout(function () {
-				try {
-					if (SPacketMessage) {
-						ClientSocket.sendPacket(new SPacketMessage({ text: "привет" + (chatdisablermsg[1] ? "\\" : "") }));
-						chatdisablermsg[1] = !chatdisablermsg[1];
-					}
-				} catch (e) { /* noop */ }
-			}, 50);
-		}
+	if (player && h.text && !h.text.startsWith(player.name) && enabledModules["ChatDisabler"] && chatDelay < Date.now()) {
+		chatDelay = Date.now() + 1000;
+		setTimeout(function () {
+			try {
+				if (SPacketMessage) {
+					ClientSocket.sendPacket(new SPacketMessage({ text: chatdisablermsg + (chatdisablermsg._slash ? "\\" : "") }));
+					chatdisablermsg._slash = !chatdisablermsg._slash;
+				}
+			} catch (e) { /* noop */ }
+		}, 50);
 	}
+}
 			}
 			if (h.text && h.text.startsWith("\\bold\\How to play:")) {
 				breakStart = Date.now() + 25000;
